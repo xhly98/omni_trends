@@ -73,17 +73,17 @@ export function Header() {
     <>
       <style>{`
         @keyframes newx-glow {
-          0%, 100% { filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 9px rgba(168, 85, 247, 0.35)); }
-          50% { filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 15px rgba(244, 63, 94, 0.45)); }
+          0%, 100% { filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 9px rgba(139, 92, 246, 0.4)); }
+          50% { filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.75)) drop-shadow(0 0 16px rgba(244, 114, 182, 0.5)); }
         }
         .newx-wordmark {
           display: inline-block;
-          background-image: linear-gradient(95deg, #22d3ee 0%, #6366f1 28%, #a855f7 52%, #f43f5e 76%, #f59e0b 100%);
+          background-image: linear-gradient(96deg, #22d3ee 0%, #818cf8 34%, #c084fc 66%, #f472b6 88%, #fb7185 100%);
           -webkit-background-clip: text;
           background-clip: text;
           -webkit-text-fill-color: transparent;
           color: transparent;
-          filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.4));
+          filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
           animation: newx-glow 4.5s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
