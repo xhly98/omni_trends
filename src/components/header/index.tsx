@@ -72,20 +72,19 @@ export function Header() {
   return (
     <>
       <style>{`
-        @keyframes newx-sheen {
-          0% { background-position: 0% 50%; }
-          100% { background-position: 260% 50%; }
+        @keyframes newx-glow {
+          0%, 100% { filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 9px rgba(168, 85, 247, 0.35)); }
+          50% { filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 15px rgba(244, 63, 94, 0.45)); }
         }
         .newx-wordmark {
           display: inline-block;
-          background-image: linear-gradient(100deg, #22d3ee 0%, #6366f1 20%, #a855f7 40%, #f43f5e 60%, #f59e0b 80%, #22d3ee 100%);
-          background-size: 260% 100%;
+          background-image: linear-gradient(95deg, #22d3ee 0%, #6366f1 28%, #a855f7 52%, #f43f5e 76%, #f59e0b 100%);
           -webkit-background-clip: text;
           background-clip: text;
           -webkit-text-fill-color: transparent;
           color: transparent;
-          filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.35));
-          animation: newx-sheen 7s linear infinite;
+          filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.55)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.4));
+          animation: newx-glow 4.5s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
           .newx-wordmark { animation: none; }
