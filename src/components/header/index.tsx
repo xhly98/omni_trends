@@ -71,18 +71,34 @@ export function Header() {
 
   return (
     <>
+      <style>{`
+        @keyframes newx-sheen {
+          0% { background-position: 0% 50%; }
+          100% { background-position: 260% 50%; }
+        }
+        .newx-wordmark {
+          display: inline-block;
+          background-image: linear-gradient(100deg, #22d3ee 0%, #6366f1 20%, #a855f7 40%, #f43f5e 60%, #f59e0b 80%, #22d3ee 100%);
+          background-size: 260% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.35));
+          animation: newx-sheen 7s linear infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .newx-wordmark { animation: none; }
+        }
+      `}</style>
       <span className="flex justify-self-start">
         <Link to="/" className="flex gap-2 items-center">
           <div className="h-10 w-10 bg-cover bg-center rounded" title="logo" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}favicon.png)` }} />
-          <span className="text-2xl font-brand line-height-none!">
-            <p>Omni</p>
-            <p className="mt--1">
-              <span className="color-primary-6">T</span>
-              <span>rends</span>
-              {lang === "zh" && (
-                <span className="text-sm text-neutral-400 ml-2 tracking-widest">{t("title.site")}</span>
-              )}
-            </p>
+          <span className="text-2xl font-brand line-height-none! whitespace-nowrap">
+            <span className="newx-wordmark">New X</span>
+            {lang === "zh" && (
+              <span className="text-sm text-neutral-400 ml-2 tracking-widest">{t("title.site")}</span>
+            )}
           </span>
         </Link>
       </span>
