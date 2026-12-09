@@ -83,6 +83,7 @@ export function Header() {
           background-clip: text;
           -webkit-text-fill-color: transparent;
           color: transparent;
+          white-space: nowrap;
           filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 10px rgba(168, 85, 247, 0.45));
           animation: newx-glow 4.5s ease-in-out infinite;
         }
@@ -93,7 +94,7 @@ export function Header() {
       <span className="flex justify-self-start">
         <Link to="/" className="flex gap-2 items-center">
           <div className="h-10 w-10 bg-cover bg-center rounded" title="logo" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}favicon.png)` }} />
-          <span className="text-2xl font-brand line-height-none! whitespace-nowrap">
+          <span className="text-2xl font-brand line-height-none!">
             <span className="newx-wordmark">New X</span>
             {lang === "zh" && (
               <span className="text-sm text-neutral-400 ml-2 tracking-widest">{t("title.site")}</span>
