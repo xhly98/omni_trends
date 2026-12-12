@@ -7,7 +7,6 @@ import type { QueryClient } from "@tanstack/react-query"
 import { isMobile } from "react-device-detect"
 import { Header } from "~/components/header"
 import { GlobalOverlayScrollbar } from "~/components/common/overlay-scrollbar"
-import { Footer } from "~/components/footer"
 import { Toast } from "~/components/common/toast"
 import { SearchBar } from "~/components/common/search-bar"
 
@@ -40,28 +39,21 @@ function RootComponent() {
       >
         <header
           className={$([
-            "grid items-center py-4 px-5",
+            "flex items-center justify-between gap-4 py-4 px-5",
             "lg:(py-6)",
             "sticky top-0 z-10 backdrop-blur-md",
           ])}
-          style={{
-            gridTemplateColumns: "50px auto 50px",
-          }}
         >
           <Header />
         </header>
         <main className={$([
           "mt-2",
-          "min-h-[calc(100vh-180px)]",
-          "md:(min-h-[calc(100vh-175px)])",
-          "lg:(min-h-[calc(100vh-194px)])",
+          "min-h-[calc(100dvh-96px)]",
+          "md:(min-h-[calc(100dvh-108px)])",
         ])}
         >
           <Outlet />
         </main>
-        <footer className="py-6 flex flex-col items-center justify-center text-sm text-neutral-500 font-mono">
-          <Footer />
-        </footer>
       </GlobalOverlayScrollbar>
       <Toast />
       <SearchBar />
