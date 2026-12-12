@@ -31,7 +31,7 @@ export function Header() {
       `}</style>
       <span className="flex justify-self-start">
         <Link to="/" className="flex items-center" aria-label="New X">
-          <span className="text-2xl font-brand line-height-none!">
+          <span className="text-xl sm:text-2xl font-brand line-height-none!">
             <span className="newx-wordmark">New X</span>
             {lang === "zh" && (
               <span className="hidden sm:inline text-sm text-neutral-400 ml-2 tracking-widest">{t("title.site")}</span>
