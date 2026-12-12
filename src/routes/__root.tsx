@@ -39,7 +39,8 @@ function RootComponent() {
       >
         <header
           className={$([
-            "flex items-center justify-between gap-4 py-4 px-5",
+            "flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-4 px-5",
+            "md:(gap-x-4)",
             "lg:(py-6)",
             "sticky top-0 z-10 backdrop-blur-md",
           ])}
