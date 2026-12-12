@@ -9,7 +9,7 @@ export function NavBar() {
   const { t } = useTranslation()
   return (
     <span className={$([
-      "flex p-3 rounded-2xl bg-primary/1 text-sm",
+      "flex p-2 md:p-3 rounded-2xl bg-primary/1 text-sm",
       "shadow shadow-primary/20 hover:shadow-primary/50 transition-shadow-500",
     ])}
     >
@@ -17,7 +17,7 @@ export function NavBar() {
         type="button"
         onClick={() => toggle(true)}
         className={$(
-          "px-2 hover:(bg-primary/10 rounded-md) op-70 dark:op-90",
+          "px-1.5 sm:px-2 hover:(bg-primary/10 rounded-md) op-70 dark:op-90",
           "cursor-pointer transition-all",
         )}
       >
@@ -29,7 +29,7 @@ export function NavBar() {
           to="/c/$column"
           params={{ column: columnId }}
           className={$(
-            "px-2 hover:(bg-primary/10 rounded-md) cursor-pointer transition-all",
+            "px-1.5 sm:px-2 hover:(bg-primary/10 rounded-md) cursor-pointer transition-all",
             currentId === columnId ? "color-primary font-bold" : "op-70 dark:op-90",
           )}
         >
