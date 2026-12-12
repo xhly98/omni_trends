@@ -42,6 +42,8 @@ export const CardWrapper = forwardRef<HTMLElement, ItemsProps>(({ id, isDragging
       style={{
         transformOrigin: "50% 50%",
         ...style,
+        // 新闻卡片跟随视口高度拉长，铺满去掉页脚后腾出的空间
+        height: "clamp(480px, calc(100dvh - 118px), 1000px)",
       }}
       {...props}
     >
