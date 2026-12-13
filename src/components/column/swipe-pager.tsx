@@ -189,7 +189,12 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
   }, [follow, settle, setTransform, step])
 
   return (
-    <div ref={viewportRef} className="overflow-hidden touch-pan-y">
+    <div
+      ref={viewportRef}
+      className="touch-pan-y"
+      // 只裁掉横向溢出的卡片；用 clip 而不是 hidden，避免把纵向滚动链挡在容器里
+      style={{ overflowX: "clip", overflowY: "visible" }}
+    >
       <div
         ref={trackRef}
         style={{
