@@ -16,10 +16,15 @@ import { useSortable } from "../common/dnd/useSortable"
 import { OverlayScrollbar } from "../common/overlay-scrollbar"
 import type { ItemsProps } from "./card"
 import { CardWrapper } from "./card"
+import { SwipePager } from "./swipe-pager"
 import { currentSourcesAtom } from "~/atoms"
 
 const AnimationDuration = 200
 const WIDTH = 350
+/** 单屏切页时卡片之间的间距，与 gap-6 保持一致 */
+const PAGER_GAP = 24
+/** 视口窄于这个宽度时也按手机的单屏切页布局渲染（宽度未测量到时为 0，交给 UA 判断） */
+const PAGER_MAX_WIDTH = 640
 export function Dnd() {
   const [rawItems, setItems] = useAtom(currentSourcesAtom)
   const currentColumnID = useAtomValue(currentColumnIDAtom)
@@ -42,65 +47,113 @@ export function Dnd() {
     // double padding = 32
     return Math.min(width - 32, WIDTH)
   }, [width])
+  // 手机 / 窄视口：一次划屏只切一屏的横向分屏
+  const pager = useMemo(
+    () => isMobile || (width > 0 && width < PAGER_MAX_WIDTH),
+    [width],
+  )
+  const cardWidth = useMemo(() => Math.max(Math.min(width - 16, WIDTH), 0), [width])
+  const step = cardWidth + PAGER_GAP
 
   if (!items.length) return null
 
   return (
-    <DndWrapper items={items} setItems={setItems} isSingleColumn={isMobile}>
-      <OverlayScrollbar defer className="overflow-x-auto">
-        <motion.ol
-          className={isMobile
-            ? "flex px-2 gap-6 pb-4 scroll-smooth"
-            : "grid w-full gap-6"}
-          ref={parent}
-          style={isMobile
-            ? {
-                // 横向滚动布局
-              }
-            : {
-                gridTemplateColumns: `repeat(auto-fill, minmax(${minWidth}px, 1fr))`,
-              }}
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {
-              opacity: 0,
-            },
-            visible: {
-              opacity: 1,
-              transition: {
-                delayChildren: 0.1,
-                staggerChildren: 0.1,
-              },
-            },
-          }}
-        >
-          {items.map((id, index) => (
-            <motion.li
-              key={id}
-              className={$(isMobile && "flex-shrink-0", isMobile && index === items.length - 1 && "mr-2")}
-              style={isMobile ? { width: `${width - 16 > WIDTH ? WIDTH : width - 16}px` } : undefined}
-              transition={{
-                type: "tween",
-                duration: AnimationDuration / 1000,
-              }}
+    <DndWrapper items={items} setItems={setItems} isSingleColumn={pager}>
+      {pager
+        ? (
+          <SwipePager key={currentColumnID} count={items.length} step={step}>
+            <motion.ol
+              className="flex px-2 gap-6 pb-4"
+              ref={parent}
+              initial="hidden"
+              animate="visible"
               variants={{
                 hidden: {
-                  y: 20,
                   opacity: 0,
                 },
                 visible: {
-                  y: 0,
                   opacity: 1,
+                  transition: {
+                    delayChildren: 0.1,
+                    staggerChildren: 0.1,
+                  },
                 },
               }}
             >
-              <SortableCardWrapper id={id} />
-            </motion.li>
-          ))}
-        </motion.ol>
-      </OverlayScrollbar>
-      {isMobile && (
+              {items.map((id, index) => (
+                <motion.li
+                  key={id}
+                  className={$("flex-shrink-0", index === items.length - 1 && "mr-2")}
+                  style={{ width: `${cardWidth}px` }}
+                  transition={{
+                    type: "tween",
+                    duration: AnimationDuration / 1000,
+                  }}
+                  variants={{
+                    hidden: {
+                      y: 20,
+                      opacity: 0,
+                    },
+                    visible: {
+                      y: 0,
+                      opacity: 1,
+                    },
+                  }}
+                >
+                  <SortableCardWrapper id={id} />
+                </motion.li>
+              ))}
+            </motion.ol>
+          </SwipePager>
+        )
+        : (
+          <OverlayScrollbar defer className="overflow-x-auto">
+            <motion.ol
+              className="grid w-full gap-6"
+              ref={parent}
+              style={{
+                gridTemplateColumns: `repeat(auto-fill, minmax(${minWidth}px, 1fr))`,
+              }}
+              initial="hidden"
+              animate="visible"
+              variants={{
+                hidden: {
+                  opacity: 0,
+                },
+                visible: {
+                  opacity: 1,
+                  transition: {
+                    delayChildren: 0.1,
+                    staggerChildren: 0.1,
+                  },
+                },
+              }}
+            >
+              {items.map((id) => (
+                <motion.li
+                  key={id}
+                  transition={{
+                    type: "tween",
+                    duration: AnimationDuration / 1000,
+                  }}
+                  variants={{
+                    hidden: {
+                      y: 20,
+                      opacity: 0,
+                    },
+                    visible: {
+                      y: 0,
+                      opacity: 1,
+                    },
+                  }}
+                >
+                  <SortableCardWrapper id={id} />
+                </motion.li>
+              ))}
+            </motion.ol>
+          </OverlayScrollbar>
+        )}
+      {pager && (
         <div className="flex justify-center">
           <span className="text-sm text-gray-500 text-center">{t("dnd.swipeHint")}</span>
         </div>
