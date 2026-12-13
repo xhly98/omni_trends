@@ -144,6 +144,8 @@ function NewsCard({ id, setHandleRef }: NewsCardProps) {
             <div
               ref={setHandleRef}
               className={$("btn", "i-ph:dots-six-vertical-bold", "cursor-grab")}
+              // 拖动排序手柄不参与左右切屏手势
+              data-swipe-ignore="true"
             />
           )}
         </div>
