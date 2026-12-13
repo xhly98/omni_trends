@@ -32,7 +32,7 @@
   "time.hoursAgo": "{{count}}h ago",
   "time.date": "{{month}}/{{day}}",
   "title.site": "Hot Aggregator",
-  "title.page": "OmniTrends | {{name}}",
+  "title.page": "NewX | {{name}}",
   "source.title.weibo": "Trending",
   "source.title.bilibili-hot-search": "Hot Search",
   "source.title.bilibili-hot-video": "Popular Videos",
