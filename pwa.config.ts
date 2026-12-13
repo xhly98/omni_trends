@@ -6,10 +6,11 @@ const pwaOption: Partial<VitePWAOptions> = {
   includeAssets: ["favicon.png", "apple-touch-icon.png"],
   filename: "swx.js",
   manifest: {
-    name: "OmniTrends",
-    short_name: "OmniTrends",
+    name: "NewX",
+    short_name: "NewX",
     description: "Elegant reading of real-time and hottest news",
-    theme_color: "#F14D42",
+    theme_color: "#02030B",
+    background_color: "#02030B",
     icons: [
       {
         src: "pwa-192x192.png",
