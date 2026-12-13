@@ -81,6 +81,8 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
     let startTime = 0
     let lastDx = 0
     let base = 0
+    // 刚完成一次横滑时，吞掉随后浏览器补发的 click，避免误开卡片里的链接
+    let suppressClickUntil = 0
 
     const begin = (x: number, y: number) => {
       startX = x
@@ -114,6 +116,9 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
     const end = () => {
       if (!active) return
       active = false
+      if (axis === "x" && Math.abs(lastDx) >= AXIS_START) {
+        suppressClickUntil = Date.now() + 300
+      }
       settle(base, lastDx, startTime)
     }
 
@@ -154,6 +159,12 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
     const onDragStart = (e: DragEvent) => {
       if (!isIgnored(e.target)) e.preventDefault()
     }
+    const onClickCapture = (e: MouseEvent) => {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
 
     el.addEventListener("touchstart", onTouchStart, { passive: true })
     el.addEventListener("touchmove", onTouchMove, { passive: true })
@@ -163,6 +174,7 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
     window.addEventListener("pointermove", onPointerMove, { passive: false })
     window.addEventListener("pointerup", onPointerUp)
     el.addEventListener("dragstart", onDragStart)
+    el.addEventListener("click", onClickCapture, true)
     return () => {
       el.removeEventListener("touchstart", onTouchStart)
       el.removeEventListener("touchmove", onTouchMove)
@@ -172,6 +184,7 @@ export function SwipePager({ count, step, children }: PropsWithChildren<SwipePag
       window.removeEventListener("pointermove", onPointerMove)
       window.removeEventListener("pointerup", onPointerUp)
       el.removeEventListener("dragstart", onDragStart)
+      el.removeEventListener("click", onClickCapture, true)
     }
   }, [follow, settle, setTransform, step])
 
