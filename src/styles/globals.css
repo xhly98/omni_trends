@@ -15,6 +15,10 @@ body,
 }
 
 
+html {
+  color-scheme: light;
+}
+
 html.dark {
   color-scheme: dark;
 }
@@ -24,6 +28,11 @@ body {
   -moz-user-select: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+/* 浅色模式：顶部主色光晕调淡，避免整页偏粉 */
+html:not(.dark) body {
+  background-image: radial-gradient(ellipse 80% 80% at 50% -30%, rgba(244, 63, 94, 0.14), rgba(255, 255, 255, 0));
 }
 
 button:disabled {
