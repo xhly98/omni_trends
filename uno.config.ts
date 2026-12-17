@@ -32,13 +32,13 @@ export default defineConfig({
   ],
   shortcuts: {
     "color-base": "color-neutral-800 dark:color-neutral-300",
-    "bg-base": "bg-zinc-200 dark:bg-dark-600",
+    "bg-base": "bg-zinc-100 dark:bg-dark-600",
     "btn": "op70 hover:op85 cursor-pointer transition-all",
   },
   safelist: [
     ...["orange", ...new Set(Object.values(sources).map(k => k.color))].map(k =>
       `bg-${k} color-${k} border-${k} sprinkle-${k} shadow-${k}
-       bg-${k}-500 color-${k}-500
+       bg-${k}-500 color-${k}-500 color-${k}-600
        dark:bg-${k} dark:color-${k}`.trim().split(/\s+/)).flat(),
   ],
   extendTheme: (theme) => {

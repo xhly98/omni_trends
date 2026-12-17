@@ -9,8 +9,8 @@ const pwaOption: Partial<VitePWAOptions> = {
     name: "NewX",
     short_name: "NewX",
     description: "Elegant reading of real-time and hottest news",
-    theme_color: "#02030B",
-    background_color: "#02030B",
+    theme_color: "#F4F4F5",
+    background_color: "#F4F4F5",
     icons: [
       {
         src: "pwa-192x192.png",
