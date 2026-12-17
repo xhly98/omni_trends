@@ -43,6 +43,7 @@ function RootComponent() {
             "md:(gap-x-4)",
             "lg:(py-6)",
             "sticky top-0 z-10 backdrop-blur-md",
+            "bg-zinc-100/70 dark:bg-transparent",
           ])}
         >
           <Header />
