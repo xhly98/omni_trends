@@ -219,7 +219,7 @@ function CardOverlay({ id }: { id: SourceID }) {
               <span className="text-xl font-bold">
                 {sources[id].name}
               </span>
-              {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{t(`source.title.${id}`, { defaultValue: sources[id].title })}</span>}
+              {sources[id]?.title && <span className={$("text-sm", `color-${sources[id].color}-600 dark:color-${sources[id].color} bg-base op-80 bg-op-50! px-1 rounded`)}>{t(`source.title.${id}`, { defaultValue: sources[id].title })}</span>}
             </span>
             <span className="text-xs op-70">{t("dnd.dragging")}</span>
           </span>
